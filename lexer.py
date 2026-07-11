@@ -77,3 +77,56 @@ SIMPLE_TOKEN_TYPES = {
     "SEMICOLON": TokenType.SEMICOLON,
     "COMMA": TokenType.COMMA,
 }
+
+class Lexer:
+    def __init__(self):
+        pattern = "|".join(f"(?P<{name}>{regex})" for name, regex in TOKEN_SPEC)
+        self.master_pattern = re.compile(pattern, re.UNICODE)
+
+    def tokenize(self, source_code: str):
+        tokens = []
+        line = 1
+        line_start = 0
+
+        for match in self.master_pattern.finditer(source_code):
+            kind = match.lastgroup
+            value = match.group()
+            column = match.start() - line_start + 1
+
+            if kind == "NEWLINE":
+                line += 1
+                line_start = match.end()
+                continue
+
+            if kind in ("SKIP", "COMMENT"):
+                continue
+
+            if kind == "IDENTIFIER":
+                normalized = normalize_word(value)
+                token_type = KEYWORDS.get(normalized, TokenType.IDENTIFIER)
+                tokens.append(Token(token_type, value, line, column))
+                continue
+
+            if kind == "INTEGER":
+                tokens.append(Token(TokenType.INTEGER, value, line, column))
+                continue
+
+            if kind == "FLOAT":
+                tokens.append(Token(TokenType.FLOAT, value, line, column))
+                continue
+
+            if kind == "STRING":
+                tokens.append(Token(TokenType.STRING, value, line, column))
+                continue
+
+            if kind in SIMPLE_TOKEN_TYPES:
+                tokens.append(Token(SIMPLE_TOKEN_TYPES[kind], value, line, column))
+                continue
+
+            if kind == "MISMATCH":
+                raise LexerError(
+                    f"Caractere inesperado {value!r} na linha {line}, coluna {column}"
+                )
+
+        tokens.append(Token(TokenType.EOF, "", line, 1))
+        return tokens
