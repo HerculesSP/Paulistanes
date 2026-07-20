@@ -1,6 +1,6 @@
 import re
 import unicodedata
-from tokens import Token, TokenType
+from tokens import *
 
 
 class LexerError(Exception):
@@ -17,7 +17,7 @@ KEYWORDS = {
     "numero": TokenType.NUMBER_TYPE,
     "eunsquebrado": TokenType.FLOAT_TYPE,
     "fita": TokenType.STRING_TYPE,
-    "certeza": TokenType.BOOL_TYPE,
+    "vaiounaovai": TokenType.BOOL_TYPE,
     "vazio": TokenType.VOID_TYPE,
 
     "confirmo": TokenType.TRUE,
@@ -25,19 +25,11 @@ KEYWORDS = {
     "nulo": TokenType.NULL,
 
     "sepa": TokenType.IF,
-    "senaojaera": TokenType.ELSE,
+    "senao": TokenType.ELSE,
     "diga": TokenType.PRINT,
-
-    "mesmacoisaque": TokenType.EQ,
-    "nadaaver": TokenType.NEQ,
-    "maiorque": TokenType.GT,
-    "menorque": TokenType.LT,
-    "maiorqueoumesmacoisaque": TokenType.GTE,
-    "menorqueoumesmacoisaque": TokenType.LTE,
 
     "e": TokenType.AND,
     "ou": TokenType.OR,
-    "nao": TokenType.NOT,
 }
 
 
@@ -46,6 +38,13 @@ TOKEN_SPEC = [
     ("STRING",     r'"([^"\\]|\\.)*"'),
     ("FLOAT",      r"\d+\.\d+"),
     ("INTEGER",    r"\d+"),
+    ("EQ",         r"=="),
+    ("NEQ",        r"!="),
+    ("GTE",        r">="),
+    ("LTE",        r"<="),
+    ("NOT",        r"!"),
+    ("GT",         r">"),
+    ("LT",         r"<"),
     ("ASSIGN",     r"="),
     ("PLUS",       r"\+"),
     ("MINUS",      r"-"),
@@ -65,6 +64,13 @@ TOKEN_SPEC = [
 
 
 SIMPLE_TOKEN_TYPES = {
+    "EQ": TokenType.EQ,
+    "NEQ": TokenType.NEQ,
+    "GTE": TokenType.GTE,
+    "LTE": TokenType.LTE,
+    "GT": TokenType.GT,
+    "LT": TokenType.LT,
+    "NOT": TokenType.NOT,
     "ASSIGN": TokenType.ASSIGN,
     "PLUS": TokenType.PLUS,
     "MINUS": TokenType.MINUS,
