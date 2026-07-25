@@ -24,7 +24,7 @@ class PrintStmt:
 class IfStmt:
     condition: Any
     then_block: list
-    else_blocl: Optional[list]
+    else_block: Optional[list]
 
 @dataclass
 class BinaryExpr:
