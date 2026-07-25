@@ -48,7 +48,6 @@ class Parser:
         if self.check(token_type):
             return self.advance()
         token = self.peek()
-        token_name = TOKEN_NAMES.get(token_type, str(token_type))
         raise ParserError(
             f"{message}. Encontrado '{token.value}' na linha {token.line}, coluna {token.column}"
         )
